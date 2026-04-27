@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hỗ trợ khách hàng - Bảo hiểm PJICO Hải Phòng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #00529C;
+            /* PJICO Blue */
+            --primary-hover: #003d75;
+            --secondary-color: #F37021;
+            /* PJICO Orange */
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --text-color: #333333;
+            --light-text: #666666;
+            --white: #ffffff;
+            --error: #e74c3c;
+            --success: #2ecc71;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            width: 100%;
+            max-width: 500px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background-color: var(--white);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .company-name {
+            color: var(--primary-color);
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .company-info {
+            color: var(--light-text);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .company-info strong {
+            color: var(--secondary-color);
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(0, 82, 156, 0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px top 50%;
+            background-size: 12px auto;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 82, 156, 0.2);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-submit:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .message.success {
+            display: block;
+            background-color: rgba(46, 204, 113, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .message.error {
+            display: block;
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--error);
+            border: 1px solid var(--error);
+        }
+
+        .loader {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, .3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .btn-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 20px 15px;
+            }
+
+            .form-container {
+                padding: 20px;
+            }
+
+            .company-name {
+                font-size: 18px;
+            }
+
+            .company-info {
+                font-size: 13px;
+            }
+
+            .logo {
+                max-width: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <img src="https://www.pjico.com.vn/wp-content/uploads/2024/06/logo.png" alt="Logo PJICO" class="logo">
+            <h1 class="company-name">BẢO HIỂM PJICO HẢI PHÒNG</h1>
+            <div class="company-info">
+                <p style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 5px;">
+                    <strong>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                            </path>
+                        </svg>
+                    </strong>
+                    1900 54 54 55 \ 0914 909 909
+                </p>
+                <p style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <strong>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </strong>
+                    Số 1 Trần Hưng Đạo, phường Hồng Bàng, tp Hải Phòng
+                </p>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <p style="text-align: center; color: var(--light-text); margin-bottom: 20px; font-size: 15px;">Đây là form
+                nhận thông tin hỗ trợ của PJICO Hải Phòng. Hãy để lại thông tin, chúng tôi sẽ liên hệ lại.</p>
+            <form id="supportForm">
+                <div class="form-group">
+                    <label for="supportType">Yêu cầu hỗ trợ <span style="color: red;">*</span></label>
+                    <select id="supportType" class="form-control" required>
+                        <option value="" disabled selected>-- Chọn yêu cầu hỗ trợ --</option>
+                        <option value="Tư vấn bồi thường">Tư vấn bồi thường</option>
+                        <option value="Tư vấn mua BH ô tô">Tư vấn mua BH ô tô</option>
+                        <option value="Tư vấn mua bảo hiểm Xe máy">Tư vấn mua bảo hiểm Xe máy</option>
+                        <option value="Tư vấn mua BH sức khỏe">Tư vấn mua BH tàu thủy</option>
+                        <option value="Tư vấn mua BH tài sản">Tư vấn mua BH hàng hóa</option>
+                        <option value="Tư vấn mua BH xây dựng">Tư vấn mua BH tài sản</option>
+                        <option value="Tư vấn mua BH tàu">Tư vấn mua BH xây dựng</option>
+                        <option value="Tư vấn mua BH hàng hóa">Tư vấn mua BH sức khỏe</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="phoneNumber">Số điện thoại liên hệ <span style="color: red;">*</span></label>
+                    <input type="tel" id="phoneNumber" class="form-control" placeholder="Nhập số điện thoại của bạn"
+                        required pattern="[0-9]{9,11}" title="Vui lòng nhập số điện thoại hợp lệ (9-11 số)">
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <div class="btn-content">
+                        <span id="btnText">Gửi Yêu Cầu</span>
+                        <div class="loader" id="loader"></div>
+                    </div>
+                </button>
+
+                <div id="statusMessage" class="message"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // CẤU HÌNH TELEGRAM BOT Ở ĐÂY
+        // Hướng dẫn: 
+        // 1. Tạo bot qua @BotFather trên Telegram để lấy BOT_TOKEN
+        // 2. Chat với bot của bạn, sau đó truy cập https://api.telegram.org/bot<BOT_TOKEN>/getUpdates để lấy CHAT_ID
+        const TELEGRAM_BOT_TOKEN = '8596900819:AAETm89B3dtC1rzvrfNCA97eDNqJPelBQzU';
+        const TELEGRAM_CHAT_ID = '7338865240';
+
+        document.getElementById('supportForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const supportType = document.getElementById('supportType').value;
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const loader = document.getElementById('loader');
+            const statusMessage = document.getElementById('statusMessage');
+
+            // Hiển thị trạng thái đang gửi
+            submitBtn.disabled = true;
+            btnText.style.display = 'none';
+            loader.style.display = 'block';
+            statusMessage.className = 'message';
+            statusMessage.textContent = '';
+
+            // Nội dung tin nhắn gửi qua Telegram
+            const messageText = `
+🔔 <b>YÊU CẦU HỖ TRỢ MỚI</b>
+━━━━━━━━━━━━━━━━━━
+📞 <b>Số điện thoại:</b> ${phoneNumber}
+📝 <b>Yêu cầu:</b> ${supportType}
+⏱ <b>Thời gian:</b> ${new Date().toLocaleString('vi-VN')}
+            `;
+
+            // Kiểm tra xem đã cấu hình token chưa
+            if (TELEGRAM_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TELEGRAM_CHAT_ID === 'YOUR_CHAT_ID_HERE') {
+                // Giả lập gửi thành công nếu chưa có token để test giao diện
+                setTimeout(() => {
+                    showSuccess();
+                    console.log("Dữ liệu cần gửi Telegram:", messageText);
+                    console.warn("Vui lòng cập nhật TELEGRAM_BOT_TOKEN và TELEGRAM_CHAT_ID trong mã nguồn để gửi tin nhắn thật.");
+                }, 1500);
+            } else {
+                // Gọi API Telegram thực tế
+                const telegramUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+                const data = {
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: messageText,
+                    parse_mode: 'HTML'
+                };
+
+                fetch(telegramUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.ok) {
+                            showSuccess();
+                        } else {
+                            showError('Có lỗi xảy ra từ Telegram API: ' + data.description);
+                        }
+                    })
+                    .catch(error => {
+                        showError('Không thể kết nối đến máy chủ. Vui lòng thử lại sau.');
+                        console.error('Error:', error);
+                    });
+            }
+
+            function showSuccess() {
+                submitBtn.disabled = false;
+                btnText.style.display = 'block';
+                loader.style.display = 'none';
+
+                statusMessage.textContent = 'Chúng tôi đã nhận thông tin và sẽ sớm phản hồi';
+                statusMessage.className = 'message success';
+
+                // Reset form
+                document.getElementById('supportForm').reset();
+            }
+
+            function showError(msg) {
+                submitBtn.disabled = false;
+                btnText.style.display = 'block';
+                loader.style.display = 'none';
+
+                statusMessage.textContent = msg;
+                statusMessage.className = 'message error';
+            }
+        });
+    </script>
+</body>
+
+</html>
